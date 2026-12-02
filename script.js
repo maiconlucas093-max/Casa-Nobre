@@ -54,14 +54,19 @@ function criarElemento(tag, classe, texto) {
 function linkAfiliadoValido(valor) {
   try {
     const url = new URL(valor);
+    const host = url.hostname.toLowerCase();
 
-    return url.protocol === "https:" &&
+    const dominioValido =
+      host === "meli.la" ||
       /(^|\.)mercadolivre\.com(\.br)?$|(^|\.)mercadolibre\.com$/
-        .test(url.hostname);
+        .test(host);
+
+    return url.protocol === "https:" && dominioValido;
   } catch {
     return false;
   }
 }
+
 
 function formatarPreco(valor) {
   const numero = Number(valor);
